@@ -1,1 +1,1 @@
-# A Smart Aquarium Lighting System built with ESP32
+# TankGlow — Smart Aquarium LED Lighting
