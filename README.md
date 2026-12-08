@@ -1,1 +1,1 @@
-# A Smart Aquarium light built with ESP32
+# A Smart Aquarium Lighting System built with ESP32
