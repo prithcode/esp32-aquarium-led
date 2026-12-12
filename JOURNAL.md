@@ -6,7 +6,7 @@ created_at: "2026-12-08"
 total_time: "4h"
 ---
 
-# December 11, 2026: Full research on the parts and wiring diagrams
+# December 11, 2026: Full research on the parts and wiring disgrams
 <!-- fabricate:entry 5967 -->
 
 ## What I did
@@ -32,15 +32,15 @@ I compared WLED with the Arduino IDE. WLED won because I only want a temperature
 - WS2815 has a backup data line (BI), which I'll tie to ground.
 - Strips only accept data at the **DI/BI** end, and the printed arrows point away from it. All the wiring NEEDS to be away from the arrows on the LED strips
 - Two rows are chained in a zigzag so WLED sees one long strip, with DO/BO joined to the next row's DI/BI.
-- I drafted a wiring diagram with the help of AI* and the knowledge that I have. I did exclude the level shifter because there would be lots of points to solder onto, and I feel like I should research more.
+- I drafted a wiring diagram with the help of AI* and the knowledge that I have. I did exclude the level shifter because there would be lots of points to solder onto, and I feel like I should research more. ***AI will not be used for the final wiring, I will make it completely by myself. AI was only used in drafting the diagram with wago connectors.***
 
 ## Mounting and safety
 
-The tank is open-topped, so the light has to be held 15-20 cm above the water on a bar or bracket. I'm using U-shaped aluminum channels with transparent covers, cut to fit the 61 cm tank length. The electronics go in a plastic box above the splash zone, with drip loops, a GFCI outlet, and silicone-sealed joints. Only the DS18B20 probe goes in the water.
+The tank is open-topped, so the light has to be held 15-20 cm above the water on a bar or bracket. I'm using U-shaped aluminum channels with transparent covers, cut to fit the 61 cm tank length. The electronics go in a plastic/3d printed box above the splash zone, with drip loops, a GFCI outlet, and silicone-sealed joints. Only the DS18B20 probe goes in the water.
 
 ## Next
 
-design electronics enclosure and find ways to waterproof it.
+design electronics enclosure and find ways to waterproof it and create final wiring diagram on KiCad
 
 ![](https://fabricate.hackclub-assets.com/d5ac4dd9eb4d06f3fd34f4026f8a6afb7dc0389eaba6c7fc5cdc765ade2b3c4f/image-png/Screenshot%202026-12-11%20at%204.49.02%E2%80%AFPM.png)
 ![](https://fabricate.hackclub-assets.com/459c01b6faaef00d8cfc968015141e0230fe0f2c09216a581a11ea21cb46dd94/image-png/Screenshot%202026-12-11%20at%206.01.52%E2%80%AFPM.png)
