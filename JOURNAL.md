@@ -1,0 +1,48 @@
+---
+title: "TankGlow — Smart Aquarium LED Lighting"
+github: "https://github.com/prithcode/tankglow"
+description: "TankGlow is a DIY smart aquarium light I’m building with an ESP32 and an addressable LED strip. My goal is to control the color and brightness from my phone and automate a daily lighting schedule with gradual sunrise and sunset transitions. I’ll be documenting the wiring, setup, and testing on GitHub."
+created_at: "2026-12-08"
+total_time: "4h"
+---
+
+# December 11, 2026: Full research on the parts and wiring disgrams
+<!-- fabricate:entry 5967 -->
+
+## What I did
+
+I spent this session researching and planning. I checked that every part works with the others, finalized the wiring plan, and built my parts list for the order.
+
+## Choosing the software
+
+I compared WLED with the Arduino IDE. WLED won because I only want a temperature readout, not lights that react to it. It gives me a phone app, effects, and sunrise/sunset schedules, with no code for the lighting side. The temperature sensor will run on a separate ESP32 SuperMini I already have, using ESPHome with its built-in web page, so I don't need a custom WLED build. But if I want more complexity or just for fun I will probably use Arduino IDE.
+
+## Checking compatibility
+
+- **Strip voltage:** I caught that one strip in my cart was a 5 V WS2812B, which wouldn't work with a 12 V system. I switched to a **WS2815 12 V** strip.
+- **Power:** at 144 LEDs/m, 2 m is 288 LEDs, which can draw about 5-6 A at full white. That's why I'm using a 12 V 10 A adapter. For 2 rows of 61 cm (about 176 LEDs) I'll cap WLED's max current to match.
+- **ESP32 power:** a Mini560 buck converter steps 12 V down to 5 V. It's a fixed-output module, so I'll check it with a multimeter before connecting the ESP32.
+- **Data line:** the ESP32 outputs 3.3 V and the strip wants more, and my data wire will be long because the electronics sit in a waterproof box. I'm adding a **74AHCT125 level shifter** and a **330 ohm resistor**, and twisting the data wire with a ground.
+- **Protection:** a 5 A inline fuse on the +12 V line.
+
+- **WLED settings:** WS281x RGB, GRB color order, GPIO 16, and 20 mA per LED (the 55 mA default is for 5 V strips).
+
+## Wiring
+
+- WS2815 has a backup data line (BI), which I'll tie to ground.
+- Strips only accept data at the **DI/BI** end, and the printed arrows point away from it. All the wiring NEEDS to be away from the arrows on the LED strips
+- Two rows are chained in a zigzag so WLED sees one long strip, with DO/BO joined to the next row's DI/BI.
+- I drafted a wiring diagram with the help of AI* and the knowledge that I have. I did exclude the level shifter because there would be lots of points to solder onto, and I feel like I should research more.
+
+## Mounting and safety
+
+The tank is open-topped, so the light has to be held 15-20 cm above the water on a bar or bracket. I'm using U-shaped aluminum channels with transparent covers, cut to fit the 61 cm tank length. The electronics go in a plastic box above the splash zone, with drip loops, a GFCI outlet, and silicone-sealed joints. Only the DS18B20 probe goes in the water.
+
+## Next
+
+design electronics enclosure and find ways to waterproof it.
+
+![](https://fabricate.hackclub-assets.com/d5ac4dd9eb4d06f3fd34f4026f8a6afb7dc0389eaba6c7fc5cdc765ade2b3c4f/image-png/Screenshot%202026-12-11%20at%204.49.02%E2%80%AFPM.png)
+![](https://fabricate.hackclub-assets.com/459c01b6faaef00d8cfc968015141e0230fe0f2c09216a581a11ea21cb46dd94/image-png/Screenshot%202026-12-11%20at%206.01.52%E2%80%AFPM.png)
+
+**Total time spent: 4h**
