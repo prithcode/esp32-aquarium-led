@@ -3,10 +3,10 @@ title: "TankGlow — Smart Aquarium LED Lighting"
 github: "https://github.com/prithcode/tankglow"
 description: "TankGlow is a DIY smart aquarium light I’m building with an ESP32 and an addressable LED strip. My goal is to control the color and brightness from my phone and automate a daily lighting schedule with gradual sunrise and sunset transitions. I’ll be documenting the wiring, setup, and testing on GitHub."
 created_at: "2026-12-08"
-total_time: "4h"
+total_time: "7h 30m"
 ---
 
-# December 11, 2026: Full research on the parts and wiring disgrams
+# December 11, 2026: Full research on the parts and wiring diagrams
 <!-- fabricate:entry 5967 -->
 
 ## What I did
@@ -46,3 +46,18 @@ design electronics enclosure and find ways to waterproof it and create final wir
 ![](https://fabricate.hackclub-assets.com/459c01b6faaef00d8cfc968015141e0230fe0f2c09216a581a11ea21cb46dd94/image-png/Screenshot%202026-12-11%20at%206.01.52%E2%80%AFPM.png)
 
 **Total time spent: 4h**
+
+# December 12, 2026: I did the full wiring diagram for the entire build on KiCad
+<!-- fabricate:entry 6063 -->
+
+Finished the full wiring schematic for the aquarium light in KiCad. This is the second version of it. It covers the whole build: a 12V 10A supply through a 5A fuse, a Mini560 buck converter for the ESP32's 5V, the ESP32 running WLED, and the WS2815 strip.
+
+The big change from the first version is a 74AHCT125 level shifter between GPIO16 and the strip, since the ESP32's 3.3V data signal is too weak for a 12V strip, especially over a long wire. I tied all the unused pins on the chip to ground and marked the unused outputs as no connects. There's a 330 ohm resistor between the chip and the strip's DI pin, plus a 100 nF cap on the 5V side and a big cap across the 12V at the strip.
+
+I also used WAGO lever connectors for every junction, so I can rewire things while I'm testing. One of them is a 5 pin that handles the strip's ground and BI, the cap, and a link to the logic ground.
+
+Next, i'm probably gonna build the water proof box for the electronics.
+
+![](https://fabricate.hackclub-assets.com/3902b27061d9c05bfac8c52abb66cbd3532d8d4b4b6a74bd1794f29598cf253c/image-jpeg/1797098027619-b7755103-69e9-439f-852f-5506377fe9f2_1.jpg)
+
+**Total time spent: 3h 30m**
