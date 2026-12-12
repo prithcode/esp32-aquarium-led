@@ -6,7 +6,7 @@ created_at: "2026-12-08"
 total_time: "4h"
 ---
 
-# December 11, 2026: Full research on the parts and wiring disgrams
+# December 11, 2026: Full research on the parts and wiring diagrams
 <!-- fabricate:entry 5967 -->
 
 ## What I did
